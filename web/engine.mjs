@@ -154,3 +154,47 @@ export function phraseObservation(card, surface) {
     ? `Recorded ${finding} · ${age} · observed ${time}`
     : `The record says ${finding}, observed at ${time}. The evidence is ${age} under the selected freshness policy. Its timestamp stays with it.`;
 }
+
+const THRESHOLD_NOT_IMPLIED = Object.freeze(['continuity', 'identity', 'consent']);
+
+/** Illustrative room-threshold contract. An artifact never implies continuity, identity or consent. */
+export function assessThreshold(room) {
+  if (!room || typeof room !== 'object' || Array.isArray(room)) {
+    throw new TypeError('Use a room configuration object.');
+  }
+  const clarity = Object.hasOwn(room, 'clarity') ? room.clarity : undefined;
+  const seed = Object.hasOwn(room, 'seed') ? room.seed : undefined;
+  const guarded = Object.hasOwn(room, 'guarded') ? room.guarded : undefined;
+
+  if (clarity !== 'unprepared' && clarity !== 'clear') {
+    throw new TypeError('Use a valid clarity value ("unprepared" or "clear").');
+  }
+  if (typeof seed !== 'number') {
+    throw new TypeError('Use a numeric seed strength between 0 and 4.');
+  }
+  if (!Number.isInteger(seed) || seed < 0 || seed > 4) {
+    throw new RangeError('Use a whole-number seed strength between 0 and 4.');
+  }
+  if (typeof guarded !== 'boolean') {
+    throw new TypeError('Use a boolean boundary guard setting.');
+  }
+
+  const orient = clarity === 'clear' ? 'easy' : 'steep';
+  const accept = seed >= 2 || clarity === 'clear' ? 'easy' : 'steep';
+  const question = guarded || seed <= 2 ? 'easy' : 'steep';
+  const leave = guarded || seed <= 2 ? 'easy' : 'steep';
+  const exitReachable = question === 'easy' && leave === 'easy';
+
+  let state = 'balanced';
+  if (clarity === 'unprepared' && seed === 0) state = 'cold_start';
+  else if (!exitReachable) state = 'overseeded';
+  else if (guarded && seed >= 3) state = 'guarded_offer';
+
+  return Object.freeze({
+    state,
+    exitReachable,
+    offerIsObligation: false,
+    postures: Object.freeze({ orient, accept, question, leave }),
+    notImplied: THRESHOLD_NOT_IMPLIED,
+  });
+}

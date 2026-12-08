@@ -20,6 +20,7 @@ relationship and trust. Begin anywhere; follow the connections.
 - **What remains known** — distinguish a current observation from last-known or unavailable evidence. One card, three representations.
 - **An opening, not a claim** — make stated, partial and missing boundaries visible without inventing permission or safety.
 - **More than one way forward** — preserve competing continuations without silently choosing a winner or merging authorship scopes.
+- **Room to step away** — distinguish a prepared offer from an obligation, keeping questioning and stepping away low-barrier without implying continuity, identity or consent.
 
 All controls use synthetic records in the browser. These are exploratory studies,
 not production integrations, live account status, authenticated identity proofs,

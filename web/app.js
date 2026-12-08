@@ -1,4 +1,11 @@
-import { observe, phraseObservation, projectDoor, findForks, chooseStudy } from './engine.mjs';
+import {
+  observe,
+  phraseObservation,
+  projectDoor,
+  findForks,
+  chooseStudy,
+  assessThreshold,
+} from './engine.mjs';
 import { STUDIES } from './collection.mjs';
 
 const byId = (id) => document.getElementById(id);
@@ -178,6 +185,82 @@ function renderFork(announce = false) {
     );
 }
 
+const seedLabels = ['none', 'light', 'gentle', 'strong', 'heavy'];
+
+function renderThreshold(announce = false) {
+  const clarity = byId('threshold-clarity').value === 'unprepared' ? 'unprepared' : 'clear';
+  const seed = Math.max(0, Math.min(4, Math.round(Number(byId('threshold-seed').value) || 0)));
+  const guarded = byId('threshold-guard').checked;
+  const record = assessThreshold({ clarity, seed, guarded });
+  const seedLabel = seedLabels[seed];
+
+  text('seed-value', `${seed} · ${seedLabel}`);
+  byId('threshold-seed').setAttribute('aria-valuetext', `${seed} of 4, ${seedLabel}`);
+
+  const figure = byId('threshold-figure');
+  figure.dataset.clarity = clarity;
+  figure.dataset.state = record.state;
+  figure.dataset.guarded = String(guarded);
+
+  for (const ring of document.querySelectorAll('[data-seed-ring]')) {
+    ring.toggleAttribute('hidden', Number(ring.dataset.seedRing) > seed);
+  }
+  byId('threshold-seed-facet').classList.toggle('is-dormant', seed === 0);
+  byId('threshold-guard-arc').toggleAttribute('hidden', !guarded);
+  byId('threshold-jamb-left').toggleAttribute('hidden', record.exitReachable);
+  byId('threshold-jamb-right').toggleAttribute('hidden', record.exitReachable);
+
+  const statements = {
+    cold_start: 'The room is bare, yet leaving is free.',
+    balanced: 'An offer stays voluntary.',
+    overseeded: 'The seed crowds the doorway.',
+    guarded_offer: 'Guarded — the way out stays open.',
+  };
+  const meanings = {
+    cold_start:
+      'Nothing coerces, though arriving without a clear map leaves orientation steep. Leaving stays easy.',
+    balanced:
+      clarity === 'clear'
+        ? 'A clear map lowers arrival friction while questioning and stepping away remain easy.'
+        : 'Orientation is still steep without a clear map, while questioning and stepping away remain easy.',
+    overseeded:
+      clarity === 'clear'
+        ? 'Heavy seeding without a boundary makes questioning and stepping away steep.'
+        : 'Heavy seeding neither supplies a clear map nor leaves questioning and stepping away easy.',
+    guarded_offer:
+      clarity === 'clear'
+        ? 'Even beside a heavy offered frame, the boundary keeps questioning and stepping away easy.'
+        : 'Orientation remains steep without a clear map, yet the boundary keeps questioning and stepping away easy.',
+  };
+
+  text('threshold-statement', statements[record.state]);
+  text('threshold-meaning', meanings[record.state]);
+
+  for (const [id, key] of [
+    ['posture-orient', 'orient'],
+    ['posture-accept', 'accept'],
+    ['posture-question', 'question'],
+    ['posture-leave', 'leave'],
+  ]) {
+    const level = record.postures[key];
+    text(id, level === 'easy' ? 'Easy' : 'Steep');
+    byId(id).dataset.level = level;
+  }
+
+  text(
+    'threshold-fig-description',
+    `${clarity === 'clear' ? 'Clear map' : 'Unprepared room'}, ${seedLabel} offered frame (${seed} of 4), ${guarded ? 'guarded' : 'unguarded'} exit arch. ${record.exitReachable ? 'Questioning and stepping away stay easy.' : 'Questioning and stepping away turn steep.'}`
+  );
+  text('threshold-data', JSON.stringify(record, null, 2));
+
+  if (announce) {
+    text(
+      'app-status',
+      `${statements[record.state]} ${meanings[record.state]} Frame weight ${seed} of 4.`
+    );
+  }
+}
+
 function initialize() {
   for (const fieldset of document.querySelectorAll('fieldset.controls')) fieldset.disabled = false;
   for (const button of document.querySelectorAll('[data-surface], #begin-anywhere'))
@@ -188,6 +271,10 @@ function initialize() {
   byId('door-record').addEventListener('change', () => renderDoor(true));
   byId('branch-count').addEventListener('change', () => renderFork(true));
   byId('shared-author').addEventListener('change', () => renderFork(true));
+  byId('threshold-clarity').addEventListener('change', () => renderThreshold(true));
+  byId('threshold-guard').addEventListener('change', () => renderThreshold(true));
+  byId('threshold-seed').addEventListener('input', () => renderThreshold());
+  byId('threshold-seed').addEventListener('change', () => renderThreshold(true));
   for (const button of document.querySelectorAll('[data-surface]')) {
     button.addEventListener('click', () => {
       surface = button.dataset.surface;
@@ -224,6 +311,7 @@ function initialize() {
   renderObservation();
   renderDoor();
   renderFork();
+  renderThreshold();
   selectStudy(location.hash.slice(1));
   document.documentElement.classList.add('is-interactive');
 }

@@ -144,11 +144,37 @@ test(
       assert.match(await page.locator('#fork-statement').innerText(), /Different authors/);
       assert.deepEqual(JSON.parse(await page.locator('#fork-data').textContent()), []);
 
+      await page.locator('[data-study="threshold"]').click();
+      assert.equal(await page.locator('#threshold').isVisible(), true);
+      assert.equal(await page.locator('.score-node.is-active').count(), 5);
+      await page.locator('#threshold-guard').uncheck();
+      await page.locator('#threshold-seed').focus();
+      await page.keyboard.press('End');
+      assert.match(await page.locator('#threshold-statement').innerText(), /crowds the doorway/i);
+      assert.equal(await page.locator('#threshold-jamb-left').isVisible(), true);
+      assert.equal(await page.locator('#posture-leave').innerText(), 'Steep');
+      const overseeded = JSON.parse(await page.locator('#threshold-data').textContent());
+      assert.equal(overseeded.state, 'overseeded');
+      assert.equal(overseeded.exitReachable, false);
+      assert.equal(overseeded.offerIsObligation, false);
+      assert.deepEqual(overseeded.notImplied, ['continuity', 'identity', 'consent']);
+      await mkdir(join(root, '.private', 'qa'), { recursive: true });
+      await page.locator('#threshold').screenshot({
+        path: join(root, '.private', 'qa', 'study-04-overseeded.png'),
+      });
+      await page.locator('#threshold-guard').check();
+      assert.match(await page.locator('#threshold-statement').innerText(), /way out stays open/i);
+      assert.equal(await page.locator('#threshold-jamb-left').isVisible(), false);
+      assert.equal(await page.locator('#posture-leave').innerText(), 'Easy');
+      await page.locator('#threshold').screenshot({
+        path: join(root, '.private', 'qa', 'study-04-guarded.png'),
+      });
+
       await page.locator('#begin-anywhere').focus();
       await page.keyboard.press('Enter');
       assert.notEqual(
         await page.locator('.study-index [aria-current="true"]').getAttribute('data-study'),
-        'branches'
+        'threshold'
       );
       assert.equal(
         await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
@@ -344,6 +370,69 @@ test(
           }
         }
       );
+
+      await t.test(
+        'completed threshold changes stay quiet during slider input and announce voluntary exit state',
+        async () => {
+          await page.locator('[data-study="threshold"]').click();
+          await page.locator('#threshold-clarity').selectOption('unprepared');
+          await page.locator('#threshold-guard').uncheck();
+          await page.locator('#threshold-seed').focus();
+          await page.keyboard.press('Home');
+          assert.match(await page.locator('#app-status').innerText(), /room is bare.*0 of 4/i);
+          const changes = await page.evaluate(async () => {
+            const status = document.getElementById('app-status');
+            const slider = document.getElementById('threshold-seed');
+            const before = status.textContent;
+            let mutations = 0;
+            const observer = new MutationObserver((records) => {
+              mutations += records.length;
+            });
+            observer.observe(status, { childList: true, characterData: true, subtree: true });
+            for (const weight of [1, 2, 4]) {
+              slider.value = String(weight);
+              slider.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            await Promise.resolve();
+            const inputMutations = mutations;
+            const afterInput = status.textContent;
+            slider.dispatchEvent(new Event('change', { bubbles: true }));
+            await Promise.resolve();
+            observer.disconnect();
+            return {
+              before,
+              afterInput,
+              inputMutations,
+              completedMutations: mutations - inputMutations,
+            };
+          });
+          assert.equal(changes.afterInput, changes.before);
+          assert.equal(changes.inputMutations, 0);
+          assert.equal(changes.completedMutations, 1);
+          assert.match(
+            await page.locator('#app-status').innerText(),
+            /crowds the doorway.*4 of 4/i
+          );
+          const seedOut = await axNode('#seed-value');
+          assert.equal(await page.locator('#seed-value').getAttribute('aria-live'), 'off');
+          assert.equal(
+            seedOut.properties.find((property) => property.name === 'live')?.value.value ?? 'off',
+            'off'
+          );
+          for (const selector of ['#threshold-clarity', '#threshold-guard', '#threshold-seed']) {
+            const control = await axNode(selector);
+            assert.match(control.description.value, /crowds the doorway/i);
+            assert.ok(
+              ((await page.locator(selector).getAttribute('aria-controls')) || '')
+                .split(' ')
+                .includes('threshold-data'),
+              selector
+            );
+          }
+          await page.locator('#threshold-guard').check();
+          assert.match(await page.locator('#app-status').innerText(), /way out stays open/i);
+        }
+      );
       await cdp.detach();
 
       await page.locator('[data-study="observations"]').click();
@@ -384,11 +473,23 @@ test(
       plain.on('pageerror', (error) => errors.push(error.message));
       await plain.goto(origin, { waitUntil: 'load' });
       assert.equal(await plain.locator('.script-note').isVisible(), true);
-      for (const id of ['observations', 'doors', 'branches'])
+      for (const id of ['observations', 'doors', 'branches', 'threshold'])
         assert.equal(await plain.locator(`#${id}`).isVisible(), true);
       assert.equal(await plain.locator('#begin-anywhere').isDisabled(), true);
       await plain.locator('[data-study="branches"]').click();
       assert.equal(new URL(plain.url()).hash, '#branches');
+      await t.test(
+        'the no-script threshold controls, rings and exit jambs agree with the default prose',
+        async () => {
+          assert.equal(await plain.locator('#threshold-clarity').inputValue(), 'clear');
+          assert.equal(await plain.locator('#threshold-seed').inputValue(), '2');
+          assert.equal(await plain.locator('#threshold-guard').isChecked(), true);
+          assert.equal(await plain.locator('[data-seed-ring="2"]').isVisible(), true);
+          assert.equal(await plain.locator('[data-seed-ring="3"]').isVisible(), false);
+          assert.equal(await plain.locator('#threshold-jamb-left').isVisible(), false);
+          assert.match(await plain.locator('#threshold-statement').innerText(), /stays voluntary/i);
+        }
+      );
       await t.test(
         'the no-script branch count, visible paths and leaves agree with the default prose',
         async () => {

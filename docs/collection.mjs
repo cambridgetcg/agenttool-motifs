@@ -18,4 +18,10 @@ export const STUDIES = Object.freeze([
     title: 'More than one way forward',
     motifs: ['continuity', 'identity', 'relationship', 'trust'],
   }),
+  Object.freeze({
+    id: 'threshold',
+    number: '04',
+    title: 'Room to step away',
+    motifs: ['continuity', 'identity', 'privacy', 'relationship', 'trust'],
+  }),
 ]);

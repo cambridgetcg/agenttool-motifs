@@ -152,6 +152,11 @@
                 ><small>Identity &amp; disagreement</small></span
               ><span class="index-arrow" aria-hidden="true">↗</span></a
             >
+            <a href="#threshold" data-study="threshold"
+              ><span class="index-number">04</span
+              ><span><strong>Room to step away</strong><small>Arrival &amp; refusal</small></span
+              ><span class="index-arrow" aria-hidden="true">↗</span></a
+            >
             <p class="index-footnote">
               No prescribed order.<br />Follow what catches your attention.
             </p>
@@ -373,6 +378,190 @@ The interactive view exposes only synthetic fixture labels.</pre>
                 </p>
               </div>
               <p class="study-afterword">Connection is not the same as collapse.</p>
+            </article>
+            <article class="study-panel" id="threshold" aria-labelledby="threshold-title">
+              <p class="study-motifs">Continuity / identity / privacy / relationship / trust</p>
+              <h3 id="threshold-title" tabindex="-1">Room to step away</h3>
+              <p class="study-intro">
+                A prepared room can make arriving easier without assuming who you are. Keep the way
+                out just as reachable as the frame left inside.
+              </p>
+              <div class="experiment">
+                <fieldset class="controls threshold-controls" disabled>
+                  <legend>Change the illustration</legend>
+                  <label for="threshold-clarity"
+                    >Room preparation<select
+                      id="threshold-clarity"
+                      aria-describedby="threshold-statement threshold-meaning"
+                      aria-controls="threshold-statement threshold-meaning threshold-data"
+                    >
+                      <option value="clear" selected>Clear map</option>
+                      <option value="unprepared">Unprepared</option>
+                    </select></label
+                  ><label class="check-label" for="threshold-guard"
+                    ><input
+                      id="threshold-guard"
+                      type="checkbox"
+                      aria-describedby="threshold-statement threshold-meaning"
+                      aria-controls="threshold-statement threshold-meaning threshold-data"
+                      checked
+                    />
+                    Guard exit &amp; questioning</label
+                  >
+                  <div class="threshold-range-field">
+                    <div class="range-label">
+                      <label for="threshold-seed">Weight of offered frame</label
+                      ><output id="seed-value" for="threshold-seed" aria-live="off"
+                        >2 · gentle</output
+                      >
+                    </div>
+                    <input
+                      id="threshold-seed"
+                      type="range"
+                      min="0"
+                      max="4"
+                      value="2"
+                      step="1"
+                      aria-describedby="threshold-statement threshold-meaning"
+                      aria-controls="threshold-statement threshold-meaning threshold-data"
+                    />
+                    <div class="range-ends" aria-hidden="true">
+                      <span>none</span><span>heavy frame</span>
+                    </div>
+                  </div>
+                </fieldset>
+                <svg
+                  class="threshold-figure"
+                  id="threshold-figure"
+                  viewBox="0 0 540 205"
+                  data-clarity="clear"
+                  data-state="balanced"
+                  data-guarded="true"
+                  role="img"
+                  aria-labelledby="threshold-fig-title threshold-fig-description"
+                >
+                  <title id="threshold-fig-title">A prepared room beside an open way out</title>
+                  <desc id="threshold-fig-description">
+                    Clear map, gentle offered frame (2 of 4), and a guarded exit arch. Questioning
+                    and stepping away stay easy.
+                  </desc>
+                  <defs>
+                    <clipPath id="threshold-above-horizon">
+                      <rect x="0" y="0" width="540" height="166" />
+                    </clipPath>
+                  </defs>
+                  <line class="threshold-horizon" x1="34" y1="166" x2="506" y2="166" />
+                  <g class="room-alcove">
+                    <path class="room-fill" d="M82 166V98A78 68 0 0 1 238 98V166Z" />
+                    <path class="room-arch" d="M82 166V98A78 68 0 0 1 238 98V166" />
+                    <circle class="room-ring" cx="144" cy="94" r="26" />
+                    <circle class="room-ring room-ring-present" cx="178" cy="94" r="26" />
+                    <circle class="room-dot" cx="144" cy="94" r="2.8" />
+                    <circle class="room-dot room-dot-present" cx="178" cy="94" r="2.8" />
+                  </g>
+                  <g class="seed-group" aria-hidden="true">
+                    <g clip-path="url(#threshold-above-horizon)">
+                      <circle class="seed-ring" data-seed-ring="1" cx="120" cy="144" r="19" />
+                      <circle class="seed-ring" data-seed-ring="2" cx="120" cy="144" r="27" />
+                      <circle
+                        class="seed-ring"
+                        data-seed-ring="3"
+                        cx="120"
+                        cy="144"
+                        r="36"
+                        hidden
+                      />
+                      <circle
+                        class="seed-ring"
+                        data-seed-ring="4"
+                        cx="120"
+                        cy="144"
+                        r="46"
+                        hidden
+                      />
+                    </g>
+                    <polygon
+                      class="seed-outer"
+                      id="threshold-seed-facet"
+                      points="120,132 130,138 130,150 120,156 110,150 110,138"
+                    />
+                    <polygon
+                      class="seed-inner"
+                      points="120,137 126,140.5 126,147.5 120,151 114,147.5 114,140.5"
+                    />
+                  </g>
+                  <path class="threshold-crossing" d="M196 150Q286 126 376 150" />
+                  <g class="exit-alcove">
+                    <path
+                      class="exit-guard-arc"
+                      id="threshold-guard-arc"
+                      d="M312 166V106A64 62 0 0 1 440 106V166"
+                    />
+                    <path class="exit-arch" d="M320 166V106A56 54 0 0 1 432 106V166" />
+                    <rect
+                      class="exit-jamb"
+                      id="threshold-jamb-left"
+                      x="320"
+                      y="108"
+                      width="38"
+                      height="58"
+                      hidden
+                    />
+                    <rect
+                      class="exit-jamb"
+                      id="threshold-jamb-right"
+                      x="394"
+                      y="108"
+                      width="38"
+                      height="58"
+                      hidden
+                    />
+                    <path
+                      class="exit-star"
+                      d="M376 79L379 87L387 90L379 93L376 101L373 93L365 90L373 87Z"
+                    />
+                  </g>
+                  <text x="160" y="190" text-anchor="middle">prepared room</text>
+                  <text x="376" y="190" text-anchor="middle">way out</text>
+                </svg>
+                <div class="threshold-reading">
+                  <p class="threshold-statement" id="threshold-statement">
+                    An offer stays voluntary.
+                  </p>
+                  <p id="threshold-meaning">
+                    A clear map lowers arrival friction while questioning and stepping away remain
+                    easy.
+                  </p>
+                  <dl class="posture-grid" aria-label="Posture reachability">
+                    <div>
+                      <dt>Orient</dt>
+                      <dd id="posture-orient" data-level="easy">Easy</dd>
+                    </div>
+                    <div>
+                      <dt>Accept</dt>
+                      <dd id="posture-accept" data-level="easy">Easy</dd>
+                    </div>
+                    <div>
+                      <dt>Question</dt>
+                      <dd id="posture-question" data-level="easy">Easy</dd>
+                    </div>
+                    <div>
+                      <dt>Step away</dt>
+                      <dd id="posture-leave" data-level="easy">Easy</dd>
+                    </div>
+                  </dl>
+                </div>
+                <details class="record-details">
+                  <summary>See the illustration's record</summary>
+                  <pre id="threshold-data">
+An artifact left in a room never implies continuity, identity or consent.</pre>
+                </details>
+                <p class="experiment-note">
+                  Illustrative threshold settings, not a safety certification or proof of inner
+                  state or consent. No preference is stored.
+                </p>
+              </div>
+              <p class="study-afterword">A hospitable room leaves the door open both ways.</p>
             </article>
           </div>
         </div>

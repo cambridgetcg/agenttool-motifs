@@ -703,6 +703,177 @@ input[type='range'] {
   font: 10px var(--mono);
   color: var(--muted);
 }
+.threshold-controls {
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+}
+.threshold-controls legend,
+.threshold-range-field {
+  grid-column: 1/-1;
+}
+.threshold-range-field {
+  display: grid;
+  gap: 16px;
+}
+.threshold-figure {
+  width: 100%;
+  padding: 24px 24px 4px;
+  overflow: visible;
+}
+.threshold-figure text {
+  font: 11px var(--serif);
+  fill: var(--muted);
+}
+.threshold-horizon {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.room-fill {
+  fill: var(--accent);
+  opacity: 0.08;
+  transition: opacity 180ms ease;
+}
+.threshold-figure[data-clarity='unprepared'] .room-fill {
+  opacity: 0;
+}
+.room-arch {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.threshold-figure[data-clarity='unprepared'] .room-arch {
+  stroke: var(--rule);
+  stroke-dasharray: 5 6;
+}
+.room-ring {
+  fill: var(--muted);
+  fill-opacity: 0.09;
+  stroke: var(--muted);
+  stroke-opacity: 0.52;
+  stroke-width: 1;
+}
+.room-ring-present {
+  fill: var(--ink);
+  fill-opacity: 0.05;
+  stroke: var(--ink);
+  stroke-opacity: 0.4;
+}
+.room-dot {
+  fill: var(--muted);
+}
+.room-dot-present {
+  fill: var(--ink);
+}
+.seed-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.28;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.seed-outer {
+  fill: var(--accent);
+  fill-opacity: 0.85;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.seed-outer.is-dormant {
+  fill: var(--paper-deep);
+  stroke: var(--muted);
+  stroke-dasharray: 2 3;
+}
+.seed-inner {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.threshold-crossing {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.45;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+.threshold-figure[data-state='overseeded'] .threshold-crossing {
+  stroke: var(--muted);
+  stroke-opacity: 0.35;
+  stroke-dasharray: 4 6;
+}
+.exit-guard-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  stroke-linecap: round;
+}
+.exit-arch {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.threshold-figure[data-state='overseeded'] .exit-arch {
+  stroke: var(--muted);
+}
+.exit-jamb {
+  fill: var(--paper-deep);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.exit-star {
+  fill: var(--ink);
+  opacity: 0.72;
+}
+.threshold-figure[data-state='overseeded'] .exit-star {
+  fill: var(--muted);
+  opacity: 0.32;
+}
+.threshold-reading {
+  padding: 12px 29px 24px;
+}
+.threshold-statement {
+  font: italic 30px/1.25 var(--serif);
+  letter-spacing: -0.035em;
+  margin-bottom: 11px;
+}
+.threshold-reading > p:nth-child(2) {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.posture-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.posture-grid > div {
+  border: 1px solid var(--rule);
+  padding: 10px 12px;
+  background: var(--paper);
+}
+.posture-grid dt {
+  font: 10px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.posture-grid dd {
+  margin: 0;
+  font: 15px/1.3 var(--serif);
+  color: var(--ink);
+}
+.posture-grid dd[data-level='steep'] {
+  color: var(--accent);
+  font-style: italic;
+}
 .record-details {
   border-top: 1px solid var(--rule);
 }
@@ -1055,6 +1226,21 @@ input[type='range'] {
   .fork-statement {
     font-size: 27px;
   }
+  .threshold-controls {
+    grid-template-columns: 1fr;
+  }
+  .threshold-figure {
+    padding: 20px 8px 4px;
+  }
+  .threshold-reading {
+    padding: 13px 21px 22px;
+  }
+  .threshold-statement {
+    font-size: 27px;
+  }
+  .posture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .record-details summary {
     padding-inline: 21px;
   }
@@ -1140,16 +1326,25 @@ input[type='range'] {
   }
   .score-lines path,
   .branch-paths path,
-  .score-center path {
+  .score-center path,
+  .threshold-horizon,
+  .room-arch,
+  .exit-arch,
+  .exit-guard-arc,
+  .threshold-crossing,
+  .seed-ring {
     stroke: CanvasText;
   }
   .score-node circle,
   .branch-leaf circle,
-  .branch-parent circle {
+  .branch-parent circle,
+  .room-dot,
+  .exit-star {
     fill: CanvasText;
   }
   .score-node text,
-  .branch-figure text {
+  .branch-figure text,
+  .threshold-figure text {
     fill: CanvasText;
   }
 }

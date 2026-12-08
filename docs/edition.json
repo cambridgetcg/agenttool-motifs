@@ -5,28 +5,28 @@
   "files": [
     {
       "name": "index.html",
-      "bytes": 22378,
-      "sha256": "0c16f58ca06b85e845bde34cfb7f9cc95f6d4b1ce6ab37ea47e0ff774e8c7f06"
+      "bytes": 31363,
+      "sha256": "b25b622a154d90faf9dba827fd729347b31f9b17cb44705800faab3631124b0e"
     },
     {
       "name": "style.css",
-      "bytes": 20692,
-      "sha256": "ba7d65512206c448e78bd485d45ee940ce57075868d22dd1af0354ff4019579e"
+      "bytes": 24438,
+      "sha256": "c0dd7c47cd4ad13b570e9f4150a843b2e4ec0e5f30389f038e909e6969014c38"
     },
     {
       "name": "app.js",
-      "bytes": 9419,
-      "sha256": "afec17b3b739774d01c6fb84bfcffc90a933aad7101131488b4aa8ed4ebbf940"
+      "bytes": 13076,
+      "sha256": "352fe10f0f047c9f1f7ed52a3ff823e2a51b4ccc7d1dad968b37741c2f91bb05"
     },
     {
       "name": "engine.mjs",
-      "bytes": 5809,
-      "sha256": "98695d757c0a17a02cf5c2feb60f75f4c5c96c82b2c8f44dd8dc23860f306caa"
+      "bytes": 7605,
+      "sha256": "e84daf07c554bb6894e23381d01d8e1cb9f2d2a26b3fbb0facd61908509b0660"
     },
     {
       "name": "collection.mjs",
-      "bytes": 605,
-      "sha256": "6f77e979b0d92e22126b10c74aabf7af200dba4930161113b75fe578b4503a73"
+      "bytes": 776,
+      "sha256": "1d18beaed082078f169897996ebea363a1dac785212f33100bebac63319a9cc3"
     },
     {
       "name": "mark.svg",
@@ -45,8 +45,8 @@
     },
     {
       "name": "README.md",
-      "bytes": 1686,
-      "sha256": "262f76fe99da8a6360115b97cf266afaac804b73137d6cb9937d9406837f346f"
+      "bytes": 1863,
+      "sha256": "ebeef55e086fa22ef3b763bf810fef58a7b0dc50c9bf643ac06a6a33a94da933"
     },
     {
       "name": "LICENSE",

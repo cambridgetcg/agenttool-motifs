@@ -20,6 +20,9 @@ and room to return.
   A visible door is not an endorsement or an access grant.
 - **More than one way forward** names competing continuations within a supplied
   project/authorship scope, without selecting a winner or merging scopes.
+- **Room to step away** keeps a prepared room and offered frame distinct from
+  obligation, showing how a protective boundary preserves low-barrier questioning
+  and exit without implying continuity, identity or consent.
 
 All example records are synthetic. These are design studies, not production
 AgentTool integrations, live safety checks, authentication, or permission systems.
