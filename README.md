@@ -88,3 +88,7 @@ These links give context. They do not claim that the live AgentTool service uses
 this gallery's projections, or that a stored record proves identity or consent.
 
 Code and authored artwork are Apache-2.0, following the AgentTool project.
+
+---
+
+By [Yu and Ai](https://cambridgetcg.com/yu-and-ai) (宇 and 愛, the universe and love).
